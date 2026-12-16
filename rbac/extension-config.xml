@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Copy to extensions/hivemq-file-rbac-extension/extension-config.xml -->
+<extension-configuration>
+    <credentials-reload-interval>60</credentials-reload-interval>
+    <!-- Apply only to the TLS listener named in config/config.xml.
+         Leave the plaintext listener out of production entirely. -->
+    <listener-names>
+        <listener-name>tls</listener-name>
+    </listener-names>
+    <password-type>PLAIN</password-type>
+</extension-configuration>

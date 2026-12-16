@@ -1,0 +1,18 @@
+services:
+  hivemq:
+    image: hivemq/hivemq-ce:2026.5   # pin the version you tested
+    container_name: hivemq-ce
+    ports:
+      - "1883:1883"   # plaintext, first test only
+      - "8883:8883"   # MQTT over TLS
+    volumes:
+      - ./config:/opt/hivemq/conf:ro
+      - ./certs:/opt/hivemq/certs:ro
+      - hivemq-data:/opt/hivemq/data
+      # Optional access control (see README, "Lock it down"):
+      # - ./extensions/hivemq-file-rbac-extension:/opt/hivemq/extensions/hivemq-file-rbac-extension
+      # - ./rbac/DISABLED:/opt/hivemq/extensions/hivemq-allow-all-extension/DISABLED:ro
+    restart: unless-stopped
+
+volumes:
+  hivemq-data:

@@ -1,0 +1,6 @@
+esp32/src/secrets.h
+esp32/.pio/
+certs/
+extensions/
+__pycache__/
+.DS_Store

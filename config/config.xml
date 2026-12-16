@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<hivemq>
+    <listeners>
+        <!-- Plaintext, for the first connectivity test only. Remove it (and its port in
+             docker-compose.yml) once TLS works. -->
+        <tcp-listener>
+            <port>1883</port>
+            <bind-address>0.0.0.0</bind-address>
+            <name>plain</name>
+        </tcp-listener>
+
+        <tls-tcp-listener>
+            <port>8883</port>
+            <bind-address>0.0.0.0</bind-address>
+            <name>tls</name>
+            <tls>
+                <keystore>
+                    <path>/opt/hivemq/certs/hivemq.p12</path>
+                    <password>changeit</password>
+                    <private-key-password>changeit</private-key-password>
+                </keystore>
+                <protocols>
+                    <protocol>TLSv1.3</protocol>
+                    <protocol>TLSv1.2</protocol>
+                </protocols>
+                <!-- Mutual TLS is available in CE too: set client-authentication-mode to
+                     REQUIRED and add a <truststore> with the CA that signs device certs. -->
+            </tls>
+        </tls-tcp-listener>
+    </listeners>
+
+    <!-- No <control-center> block: Control Center is not part of HiveMQ CE. -->
+
+    <security>
+        <allow-empty-client-id>
+            <enabled>false</enabled>
+        </allow-empty-client-id>
+        <utf8-validation>
+            <enabled>true</enabled>
+        </utf8-validation>
+    </security>
+</hivemq>
