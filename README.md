@@ -13,6 +13,18 @@ The trouble starts with the second device. In May 2026 I was prototyping a conne
 
 Each one took time away from the product, and none of them is specific to it. They are the same for anyone who moves from one device to a fleet. This repo is what I wish I had found that week: the second-device problems solved once, in a form you can copy.
 
+## Why HiveMQ, and what else I looked at
+
+In May 2026 the prototype already talked to AWS IoT Core, and I compared it with Azure IoT Hub, HiveMQ Cloud, Datacake and a self-hosted stack. Google Cloud IoT Core was off the list because Google shut it down in 2023.
+
+Cost did not decide it. For a pilot of 100 devices AWS IoT Core came out at a couple of dollars a month in messages, cheaper than any broker I would run myself. Three things did:
+
+- **Cloud IoT services get retired.** After Google's exit, AWS retired IoT Fleet Hub in October 2025 and IoT Events in May 2026. A device fleet lives for years in the field. I wanted the devices to speak plain MQTT to a broker I could move, so a vendor decision would change a hostname and not the firmware.
+- **Errors should be visible.** On AWS IoT Core a missing policy permission for retained messages made the broker drop the connection with no CONNACK, and the ESP32 library reported it as an ordinary disconnect. Finding it took a long debugging session. On a broker you run, the log tells you.
+- **One broker from bench to scale.** HiveMQ CE is open source and runs on a small VPS, and HiveMQ Cloud and Enterprise speak the same MQTT. The devices and topic contract in this repo carry over unchanged if the pilot grows.
+
+What I did not do: benchmark Mosquitto or EMQX. Both are reasonable choices, and most of this repo, everything except the File RBAC configuration, works with any MQTT 5 broker.
+
 ## Who it is for
 
 - **Hardware founders and makers** going from a prototype to a pilot of tens or hundreds of devices, who want to own their broker and their data.
