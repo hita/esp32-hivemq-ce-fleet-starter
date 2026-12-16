@@ -1,6 +1,42 @@
 # ESP32 → HiveMQ CE over MQTT/TLS: a fleet starter
 
-A small, working path from an ESP32-S3 to a self-managed [HiveMQ Community Edition](https://github.com/hivemq/hivemq-community-edition) broker over TLS, with the pieces a second device immediately needs: a per-device topic contract, online/offline state that survives restarts, per-device access control, a device simulator and a fleet monitor.
+## The problem
+
+Getting one ESP32 to publish over MQTT takes an afternoon. Every tutorial ends there.
+
+The trouble starts with the second device. In May 2026 I was prototyping a connected product on an ESP32-S3 against a HiveMQ CE broker on a small VPS. Getting it to talk was the easy part. Then came the questions nobody had answered for me:
+
+- Which devices are online right now, and how does a dashboard that starts late find out?
+- What stops device A from reading device B's data, or sending it commands?
+- How do I test fifty devices when I own two boards?
+- Why does the broker refuse to start with my certificate?
+
+Each one took time away from the product, and none of them is specific to it. They are the same for anyone who moves from one device to a fleet. This repo is what I wish I had found that week: the second-device problems solved once, in a form you can copy.
+
+## Who it is for
+
+- **Hardware founders and makers** going from a prototype to a pilot of tens or hundreds of devices, who want to own their broker and their data.
+- **Teams evaluating HiveMQ CE** who need to see a realistic fleet setup before deciding between self-managed, HiveMQ Cloud or Enterprise.
+- **Product managers and consultants** who need a live demo of connected devices without buying hardware: the simulator gives you a fleet in one command.
+
+## Where it fits
+
+Any small fleet of Wi-Fi devices that reports readings and occasionally receives commands:
+
+- Temperature and humidity monitoring in storage rooms, fridges or server closets
+- Environmental sensors in buildings, greenhouses or workshops
+- Status and alarms from machines on a shop floor
+- Pilot deployments of a new connected product, before choosing a platform for scale
+
+## When to use something else
+
+- **Thousands of devices or a strict uptime promise.** CE is a single node. Look at HiveMQ Enterprise or HiveMQ Cloud for clustering and support.
+- **Cellular devices.** The firmware here assumes Wi-Fi. The broker side still applies.
+- **You want zero operations.** A managed broker costs more per device but nobody on your team gets paged.
+
+## What you get
+
+A working path from an ESP32-S3 to a self-managed [HiveMQ Community Edition](https://github.com/hivemq/hivemq-community-edition) broker over TLS, plus the pieces a fleet needs: a per-device topic contract, online/offline state that survives restarts, per-device access control, a device simulator and a fleet monitor.
 
 ```
 ESP32-S3 / device_sim.py            HiveMQ CE (Docker)                  fleet_monitor.py
